@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-[100vh] flex flex-col`}>
+      <body className={`${inter.className} min-h-[100vh] flex flex-col overflow-x-hidden`}>
         <Navbar/>
         {children}
         <Footer/>

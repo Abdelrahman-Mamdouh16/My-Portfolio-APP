@@ -1,13 +1,84 @@
-import React from 'react'
-
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import ShowCV from './partials/ShowCV';
+import { Button } from "@headlessui/react";
+import { TbFileCv } from "react-icons/tb";
 export default function About() {
+  const myData = [
+    { title: "Name", obj: "Abdelrahman Mamdouh" },
+    { title: "Date Of Birth", obj: "16-10-2001" },
+    { title: "Nationality", obj: "Egyptian" },
+    { title: "Phone", obj: "+201553739206 , +201066109425" },
+    { title: "Email", obj: "abdelrahman.mamdouh.161020@gmail.com" },
+  ];
+  let [isOpen, setIsOpen] = useState(false)
+
   return (
     <>
-    <div className='py-14 bg-gray-800' id='About'>
-      <div className="grid grid-col-2">
-
+      <div className="pt-28 pb-16 bg-gray-900" id="About">
+        <div className="container px-8 mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 justify-center items-center gap-10">
+            <div className="w-full flex justify-center lg:justify-end">
+              <Image
+                src={"/photo_2024-08-12_15-29-43.jpg"}
+                width={1000}
+                height={1000}
+                alt=""
+                className="w-1/2 rounded-lg"
+              />
+            </div>
+            <div className="w-full text-white flex flex-col items-center lg:items-start text-center lg:text-start gap-5">
+              <h1 className="text-2xl font-bold text-sky-400">ABOUT ME</h1>
+              <p className="text-lg font-medium">
+                Frontend Developer with a very good experience in React , Nextjs
+                and other Frontend Tools always try to learn new Technologies
+                and always try to be better.
+              </p>
+              {myData.map((item, idx) => (
+                <h1 className="text-sky-400 text-xl font-semibold" key={idx}>
+                  {item.title} :
+                  <span className="text-white text-base md:text-lg font-normal ms-2">
+                    {item.obj}
+                  </span>
+                </h1>
+              ))}
+            </div>
+          </div>
+          <div className="mt-8">
+            <h1 className="text-center text-sky-400 text-3xl font-bold mb-3">
+              MORE ABOUT ME
+            </h1>
+            <hr className="bg-sky-400 h-1 border-0" />
+            <div className="flex justify-around mt-5">
+              <Link
+                target="_blank"
+                href={"https://github.com/Abdelrahman-Mamdouh16"}
+                className="group rounded-full bg-inherit p-2  outline outline-sky-400 hover:outline-sky-500"
+              >
+                <FaGithub className="h-8 w-8 text-sky-400 group-hover:text-sky-500" />
+              </Link>
+              <Link
+                href={"https://www.linkedin.com/in/abdelrahman-mamdouh161020/"}
+                className="group rounded-full bg-inherit text-gray-400 hover:text-white p-2  
+                outline outline-sky-400 hover:outline-sky-500" target="_blank"
+              >
+                <FaLinkedin className="h-8 w-8 text-sky-400 group-hover:text-sky-500" />
+              </Link>
+              <Button
+                // href={"https://www.linkedin.com/in/abdelrahman-mamdouh161020/"}
+                className="group rounded-full bg-inherit text-gray-400 hover:text-white p-2  
+                outline outline-sky-400 hover:outline-sky-500" onClick={() => setIsOpen(true)}
+              >
+                <TbFileCv  className="h-8 w-8 text-sky-400 group-hover:text-sky-500" />
+              </Button>
+            </div>
+            <ShowCV setIsOpen={setIsOpen} isOpen={isOpen}/>
+          </div>
+        </div>
       </div>
-    </div>
     </>
-  )
+  );
 }

@@ -12,7 +12,14 @@ const config: Config = {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-        'heroImg':"url(public/cover1.jpg) "
+        heroImg: "url(public/cover1.jpg) ",
+      },
+      colors: {
+        RoyalBlueDark: '#0C1755',
+        Indigodye: '#00467A',
+        BabyBlueEye: '#A1C6EA',
+        HoneyYellow: '#FFB400',
+        RoseMadder: '#DF2935',
       },
     },
   },
