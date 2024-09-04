@@ -5,7 +5,11 @@ import { SpecialZoomLevel, Worker, Viewer } from "@react-pdf-viewer/core";
 import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
-export default function ShowCV({ isOpen, setIsOpen }) {
+interface ShowCVProps {
+  isOpen: boolean;
+  setIsOpen: any;
+}
+export default function ShowCV({ isOpen, setIsOpen }: ShowCVProps) {
   const pdfUrl = "/Abdelrahman-Mamdouh-CV.pdf";
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
   return (
