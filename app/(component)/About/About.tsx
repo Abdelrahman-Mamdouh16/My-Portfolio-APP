@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import ShowCV from './partials/ShowCV';
+import ShowCV from "./partials/ShowCV";
 import { Button } from "@headlessui/react";
 import { TbFileCv } from "react-icons/tb";
 export default function About() {
@@ -14,11 +14,11 @@ export default function About() {
     { title: "Phone", obj: "+201553739206 , +201066109425" },
     { title: "Email", obj: "abdelrahman.mamdouh.161020@gmail.com" },
   ];
-  let [isOpen, setIsOpen] = useState(false)
+  let [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <div className="pt-28 pb-16 bg-gray-900" id="About">
+      <div className="pt-28 pb-10 bg-gray-900" id="About">
         <div className="container px-8 mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 justify-center items-center gap-10">
             <div className="w-full flex justify-center lg:justify-end">
@@ -28,9 +28,10 @@ export default function About() {
                 height={1000}
                 alt=""
                 className="w-1/2 rounded-lg"
+                loading="lazy"
               />
             </div>
-            <div className="w-full text-white flex flex-col items-center lg:items-start text-center lg:text-start gap-5">
+            <div className="w-full text-white flex flex-col lg:items-start text-center lg:text-start gap-5">
               <h1 className="text-2xl font-bold text-sky-400">ABOUT ME</h1>
               <p className="text-lg font-medium">
                 Frontend Developer with a very good experience in React , Nextjs
@@ -38,7 +39,10 @@ export default function About() {
                 and always try to be better.
               </p>
               {myData.map((item, idx) => (
-                <h1 className="text-sky-400 text-xl font-semibold" key={idx}>
+                <h1
+                  className="text-sky-400 text-xl font-semibold text-start"
+                  key={idx}
+                >
                   {item.title} :
                   <span className="text-white text-base md:text-lg font-normal ms-2">
                     {item.obj}
@@ -47,7 +51,20 @@ export default function About() {
               ))}
             </div>
           </div>
-          <div className="mt-8">
+          <div className="mt-10 grid">
+            <h1 className="text-2xl font-bold text-sky-400 text-center">
+              EDUCATION
+            </h1>
+            {/* <h2 className="text-sky-400 text-xl font-semibold text-start">
+              BACHELOR DIGREE{" "}
+            </h2> */}
+            <p className="text-white text-base md:text-lg font-normal text-center mt-3">
+            BACHELOR DIGREE of Computer information and AI, Major in Computer
+              Science, Modern University for Information and Technology- MTI
+              University.
+            </p>
+          </div>
+          <div className="mt-12">
             <h1 className="text-center text-sky-400 text-3xl font-bold mb-3">
               MORE ABOUT ME
             </h1>
@@ -63,19 +80,21 @@ export default function About() {
               <Link
                 href={"https://www.linkedin.com/in/abdelrahman-mamdouh161020/"}
                 className="group rounded-full bg-inherit text-gray-400 hover:text-white p-2  
-                outline outline-sky-400 hover:outline-sky-500" target="_blank"
+                outline outline-sky-400 hover:outline-sky-500"
+                target="_blank"
               >
                 <FaLinkedin className="h-8 w-8 text-sky-400 group-hover:text-sky-500" />
               </Link>
               <Button
                 // href={"https://www.linkedin.com/in/abdelrahman-mamdouh161020/"}
                 className="group rounded-full bg-inherit text-gray-400 hover:text-white p-2  
-                outline outline-sky-400 hover:outline-sky-500" onClick={() => setIsOpen(true)}
+                outline outline-sky-400 hover:outline-sky-500"
+                onClick={() => setIsOpen(true)}
               >
-                <TbFileCv  className="h-8 w-8 text-sky-400 group-hover:text-sky-500" />
+                <TbFileCv className="h-8 w-8 text-sky-400 group-hover:text-sky-500" />
               </Button>
             </div>
-            <ShowCV setIsOpen={setIsOpen} isOpen={isOpen}/>
+            <ShowCV setIsOpen={setIsOpen} isOpen={isOpen} />
           </div>
         </div>
       </div>

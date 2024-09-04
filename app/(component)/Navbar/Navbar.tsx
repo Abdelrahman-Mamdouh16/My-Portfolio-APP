@@ -14,6 +14,7 @@ import { IoMdMail } from "react-icons/io";
 const navigation = [
   { name: "About", href: "/#About", current: false },
   { name: "Experience", href: "/#Experience", current: false },
+  { name: "Technical Skills", href: "/#TechnicalSkills", current: false },
   { name: "Projects", href: "/#Projects", current: false },
   { name: "Contact Me", href: "/#ContactMe", current: false },
 ];
@@ -135,7 +136,7 @@ export default function Navbar() {
             <DisclosureButton
               key={item.name}
               as="a"
-              href={item.href}
+              href={`#${item.href}`}
               aria-current={item.href === pathName ? "page" : undefined}
               className={classNames(
                 item.href === pathName

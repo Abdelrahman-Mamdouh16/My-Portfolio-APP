@@ -34,7 +34,7 @@ export default function ShowCV({ isOpen, setIsOpen }) {
               >
                 <Worker
                   workerUrl={
-                    "https://unpkg.com/pdfjs-dist@3.4.120/build/pdf.worker.min.js"
+                    "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js"
                   }
                   className="w-full"
                 >
