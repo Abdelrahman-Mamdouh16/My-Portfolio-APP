@@ -6,7 +6,7 @@ import { IoMdMail } from "react-icons/io";
 export default function Footer() {
   return (
     <>
-      <footer className="bg-white  dark:bg-gray-800 p-5" id="ContactMe">
+      <footer className="bg-white  dark:bg-gray-900 p-5" id="ContactMe">
         <h1 className="text-center text-sky-400 text-3xl font-bold mt-5">
           Call Me
         </h1>
