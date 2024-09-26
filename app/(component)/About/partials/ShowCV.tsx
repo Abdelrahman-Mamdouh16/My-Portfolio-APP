@@ -40,13 +40,11 @@ export default function ShowCV({ isOpen, setIsOpen }: ShowCVProps) {
                   workerUrl={
                     "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js"
                   }
-                  className="w-full"
                 >
                   <Viewer
                     fileUrl={pdfUrl}
                     defaultScale={SpecialZoomLevel.PageWidth}
                     plugins={[defaultLayoutPluginInstance]}
-                    className="w-full h-full"
                   />
                 </Worker>
               </DialogPanel>
