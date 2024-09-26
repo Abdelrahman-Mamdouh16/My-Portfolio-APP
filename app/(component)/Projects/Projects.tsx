@@ -83,8 +83,8 @@ export default function Projects() {
           <h1 className="text-sky-400 font-bold text-3xl my-20">PROJECTS</h1>
         </div>
         <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
-          {project.map((item) => (
-            <div className="bg-[#303741] h-70 p-10 shadow-sm shadow-sky-400 rounded-sm">
+          {project.map((item,idx) => (
+            <div className="bg-[#303741] h-70 p-10 shadow-sm shadow-sky-400 rounded-sm" key={idx}>
               <h1 className="text-sky-400 font-bold text-xl mb-3">
                 {item.name}
               </h1>
