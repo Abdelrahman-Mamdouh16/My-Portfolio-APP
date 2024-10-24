@@ -136,7 +136,7 @@ export default function Navbar() {
             <DisclosureButton
               key={item.name}
               as="a"
-              href={`#${item.href}`}
+              href={`${item.href}`}
               aria-current={item.href === pathName ? "page" : undefined}
               className={classNames(
                 item.href === pathName

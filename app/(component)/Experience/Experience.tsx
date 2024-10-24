@@ -14,7 +14,7 @@ export default function Experience() {
                   LevelUp ESG
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  July. 2024 To Present Front-end React Js Developer Intern at
+                  July. 2024 To Present Front-end React Js Developer Full Time at
                   LevelUp ESG Company
                 </p>
               </div>

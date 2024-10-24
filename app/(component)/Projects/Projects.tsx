@@ -77,7 +77,7 @@ const project = [
 ];
 export default function Projects() {
   return (
-    <div className="bg-gray-800 w-full p-2 sm:p-10 pb-20" id="projects">
+    <div className="bg-gray-800 w-full p-2 sm:p-10 pb-20" id="Projects">
       <div className="container mx-auto px-3 md:px-10">
         <div className="flex justify-center">
           <h1 className="text-sky-400 font-bold text-3xl my-20">PROJECTS</h1>
