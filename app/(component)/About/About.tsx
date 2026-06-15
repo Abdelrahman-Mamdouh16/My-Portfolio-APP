@@ -11,7 +11,7 @@ export default function About() {
     { title: "Name", obj: "Abdelrahman Mamdouh" },
     { title: "Date Of Birth", obj: "16-10-2001" },
     { title: "Nationality", obj: "Egyptian" },
-    { title: "Phone", obj: "+201553739206 , +201066109425" },
+    { title: "Phone", obj: "+201553739206 " },
     { title: "Email", obj: "abdelrahman.mamdouh.161020@gmail.com" },
   ];
   let [isOpen, setIsOpen] = useState(false);
@@ -51,6 +51,7 @@ export default function About() {
               ))}
             </div>
           </div>
+
           <div className="mt-10 grid">
             <h1 className="text-2xl font-bold text-sky-400 text-center">
               EDUCATION
@@ -59,9 +60,20 @@ export default function About() {
               BACHELOR DIGREE{" "}
             </h2> */}
             <p className="text-white text-base md:text-lg font-normal text-center mt-3">
-            BACHELOR DIGREE of Computer information and AI, Major in Computer
+              BACHELOR DIGREE of Computer information and AI, Major in Computer
               Science, Modern University for Information and Technology- MTI
               University.
+            </p>
+          </div>
+          <div className="mt-10 grid">
+            <h1 className="text-2xl font-bold text-sky-400 text-center">
+              Military Service , Egypt 04/2025 – 06/2026
+            </h1>
+            {/* <h2 className="text-sky-400 text-xl font-semibold text-start">
+              BACHELOR DIGREE{" "}
+            </h2> */}
+            <p className="text-white text-base md:text-lg font-normal text-center mt-3">
+              Completed mandatory military service with a "Good Role Model" distinction.
             </p>
           </div>
           <div className="mt-12">

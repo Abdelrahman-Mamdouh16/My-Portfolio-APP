@@ -2,9 +2,24 @@ import React from "react";
 
 const project = [
   {
-    name: "LevelUp ESG Intelligent Platform",
+    name: "Clothes Shop E-commerce Project",
+    date: "june 2026",
+    Description: `Developing a full-stack e-commerce application with a completed front-end and an in-progress back-end and Implemented product
+browsing, cart system, and reusable UI components with a focus on performance and user experience.
+`,
+    Tools: "Vite.js, React.js, Mantine UI,Tailwind CSS, Axios, Chart.js",
+  },
+  {
+    name: "School Mobile Application",
+    date: "September 2024",
+    Description: `Contributed to building a cross-platform mobile app for the school’s educational platform and assisted in API integration and feature
+development for students and teachers.`,
+    Tools: "Vite.js, React.js, Mantine UI,Tailwind CSS, Axios, Chart.js",
+  },
+  {
+    name: "SustainGRC Intelligent Platform",
     date: "Jul 2024",
-    Description: `LevelUp ESG Intelligent Platform, development across three key modules—ESG Compass Suite, LevelUp Zero Net, and GreenShield—focusing on ESG assessments, decarbonization, and financial services.`,
+    Description: `SustainGRC Intelligent Platform, development across three key modules—ESG Compass Suite, LevelUp Zero Net, and GreenShield—focusing on ESG assessments, decarbonization, and financial services.`,
     Tools: "Vite.js, React.js, Mantine UI,Tailwind CSS, Axios, Chart.js",
   },
   {
@@ -73,7 +88,7 @@ const project = [
     Description: `The Daniels Project is a portfolio website showcasing various web development projects and skills using modern technologies. It features a responsive design, interactive elements, and clear navigation to highlight work effectively.`,
     Tools: "HTMl,CSS,Sass,JaveScript",
   },
-  
+
 ];
 export default function Projects() {
   return (
@@ -83,7 +98,7 @@ export default function Projects() {
           <h1 className="text-sky-400 font-bold text-3xl my-20">PROJECTS</h1>
         </div>
         <div className="grid grid-cols-1  md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
-          {project.map((item,idx) => (
+          {project.map((item, idx) => (
             <div className="bg-[#303741] h-70 p-10 shadow-sm shadow-sky-400 rounded-sm" key={idx}>
               <h1 className="text-sky-400 font-bold text-xl mb-3">
                 {item.name}

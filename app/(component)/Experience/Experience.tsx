@@ -11,22 +11,23 @@ export default function Experience() {
             <div className="flex flex-col md:justify-center items-center mt-10">
               <div>
                 <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
-                  LevelUp ESG
+                  IVY STEM International Schools
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  July. 2024 To Present Front-end React Js Developer Full Time at
-                  LevelUp ESG Company
+                  September. 2024 To February. 2025 Front-end React Js Developer Internship at
+                  IVY STEM International Schools
                 </p>
               </div>
               <div>
                 <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
-                  GamifierSA
+                  SustainGRC
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  May. 2024 To June Front-end React Js Developer Intern at
-                  GamifierSA Company
+                  July. 2024 To April. 2025 Front-end React Js Developer Full Time at
+                  SustainGRC Company
                 </p>
               </div>
+             
             </div>
 
             {/* <!-- Section 2: Timeline Indicator --> */}
@@ -55,7 +56,16 @@ export default function Experience() {
             </div>
 
             {/* <!-- Section 3: More Experience Details --> */}
-            <div className="flex md:justify-center items-center">
+            <div className="flex flex-col  md:justify-center items-center">
+               <div> 
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
+                  GamifierSA
+                </h1>
+                <p className="text-[#D9DCE3] mb-10">
+                  May. 2024 To June Front-end React Js Developer Intern at
+                  GamifierSA Company
+                </p>
+              </div>
               <div>
                 <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
                   Itrax Academy
