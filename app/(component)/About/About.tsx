@@ -67,13 +67,13 @@ export default function About() {
           </div>
           <div className="mt-10 grid">
             <h1 className="text-2xl font-bold text-sky-400 text-center">
-              Military Service , Egypt 04/2025 – 06/2026
+              Military Service | Egypt 04/2025 – 06/2026
             </h1>
             {/* <h2 className="text-sky-400 text-xl font-semibold text-start">
               BACHELOR DIGREE{" "}
             </h2> */}
             <p className="text-white text-base md:text-lg font-normal text-center mt-3">
-              Completed mandatory military service with a "Good Role Model" distinction.
+              Completed mandatory military service with a &quot;Good Role Model&quot; distinction.
             </p>
           </div>
           <div className="mt-12">
