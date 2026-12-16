@@ -2,3 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Calm dark theme. A soft radial glow sits behind the content; it is pure
+  CSS (no images, no JS) so it costs nothing at runtime.
+*/
+body {
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgb(251 191 36 / 0.06), transparent 60%),
+    radial-gradient(50rem 36rem at 110% 10%, rgb(56 189 248 / 0.05), transparent 60%);
+  background-attachment: fixed;
+}

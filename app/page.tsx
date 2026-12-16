@@ -1,18 +1,6 @@
-import React from 'react'
-import About from './(component)/About/About'
-import Home from './(component)/Home/Home'
-import Education from './(component)/Experience/Experience'
-import TechnicalSkills from './(component)/TechnicalSkills/TechnicalSkills'
-import Projects from './(component)/Projects/Projects'
+import { HomeView } from "@/views/home";
 
-export default function page() {
-  return (
-    <>
-      <Home/>
-      <About/>
-      <Education/>
-      <TechnicalSkills/>
-      <Projects/>
-    </>
-  )
+/** Thin route file: routing only, the view composes the page. */
+export default function HomePage() {
+  return <HomeView />;
 }
