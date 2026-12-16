@@ -11,7 +11,7 @@ export const profile = {
   phone: "+20 155 373 9206",
   phoneHref: "tel:+201553739206",
   cvPath: "/Abdelrahman-Mamdouh-CV.pdf",
-  portraitPath: "/portrait.jpg",
+  portraitPath: "/photo_2024-08-12_15-29-43.jpg",
   about: [
     "I'm a full-stack developer with 3 years of React and 2 years of Node.js experience. I currently work remotely with Wingital (Oman), where I build a multi-tenant ERP on Next.js and NestJS and an e-commerce platform on React and Express.",
     "Before that, I worked remotely with SustainGRC in the UK on an ESG platform, contributed to a school platform with IVY STEM, and shipped freelance full-stack projects. A thread through all of it: interfaces that work beautifully in both Arabic (RTL) and English.",
