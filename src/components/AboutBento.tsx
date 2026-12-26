@@ -138,7 +138,7 @@ export default function AboutBento() {
   const photoY = useTransform(
     photoProgress,
     [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, 18]
+    prefersReducedMotion ? [0, 0] : [-10, 10]
   );
 
   // Sticky desktop sequential reveal:
@@ -200,13 +200,16 @@ export default function AboutBento() {
               className="order-2 md:order-2 md:col-span-1 md:row-span-2"
             >
               <div className="relative aspect-[4/5] h-full w-full overflow-hidden rounded-2xl border border-[#262626] bg-[#141414] transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[#22d3ee] motion-reduce:hover:translate-y-0 md:aspect-auto md:min-h-[260px]">
-                <motion.div style={{ y: photoY }} className="relative h-full w-full">
+                <motion.div
+                  style={{ y: photoY }}
+                  className="relative -top-3 h-[calc(100%+24px)] w-full"
+                >
                   <Image
                     src={profile.portraitPath}
                     alt="Portrait of Abdelrahman Mamdouh"
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="origin-top scale-110 object-cover object-top"
+                    className="object-cover object-top"
                   />
                 </motion.div>
               </div>
