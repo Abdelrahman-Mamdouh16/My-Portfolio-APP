@@ -16,7 +16,7 @@ export default function Home() {
             Software Engineer ,
           </p>
           <p className="text-white text-xl  sm:text-2xl  md:text-3xl lg:text-4xl font-semibold">
-          FrontEnd Developer.
+            Full-Stack Developer.
           </p>
         </div>
       </div>

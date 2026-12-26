@@ -2,6 +2,18 @@ import React from "react";
 
 const project = [
   {
+    name: "Multi-Tenant ERP — Wingital",
+    date: "2026 — Present",
+    Description: `A multi-tenant enterprise resource planning system serving multiple companies from one platform, with tenant isolation, role-based access, and bilingual Arabic/English (RTL) interfaces.`,
+    Tools: "Next.js 16, NestJS 11, TypeScript, Prisma, PostgreSQL, Redis, Docker",
+  },
+  {
+    name: "ROSETECH E-Commerce Platform",
+    date: "2026 — Present",
+    Description: `A full e-commerce platform for Wingital (Oman): product catalog, cart and checkout flows, and an admin side for managing the store, built as a React front end over an Express API.`,
+    Tools: "React, Vite, Express 5, MongoDB, TypeScript",
+  },
+  {
     name: "Clothes Shop E-commerce Project",
     date: "june 2026",
     Description: `Developing a full-stack e-commerce application with a completed front-end and an in-progress back-end and Implemented product
@@ -14,7 +26,7 @@ browsing, cart system, and reusable UI components with a focus on performance an
     date: "September 2024",
     Description: `Contributed to building a cross-platform mobile app for the school’s educational platform and assisted in API integration and feature
 development for students and teachers.`,
-    Tools: "Vite.js, React.js, Mantine UI,Tailwind CSS, Axios, Chart.js",
+    Tools: "React Native, Expo, TypeScript",
   },
   {
     name: "SustainGRC Intelligent Platform",

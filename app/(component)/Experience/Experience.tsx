@@ -9,25 +9,39 @@ export default function Experience() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
             {/* <!-- Section 1: Experience Details --> */}
             <div className="flex flex-col md:justify-center items-center mt-10">
-              <div>
-                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
-                  IVY STEM International Schools
+              <div className="w-full">
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-3">
+                  Wingital
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  September. 2024 To February. 2025 Front-end React Js Developer Internship at
-                  IVY STEM International Schools
+                  Nov 2026 — Present · Full-Stack Developer (Oman · Remote).
+                  Building a multi-tenant ERP (Next.js 16, NestJS 11,
+                  Prisma/PostgreSQL) and the ROSETECH e-commerce platform
+                  (React/Vite, Express 5, MongoDB) with bilingual Arabic/English
+                  RTL interfaces.
                 </p>
               </div>
-              <div>
-                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
+              <div className="w-full">
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-3">
                   SustainGRC
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  July. 2024 To April. 2025 Front-end React Js Developer Full Time at
-                  SustainGRC Company
+                  2024 — 2026 · React Developer (United Kingdom · Remote).
+                  Front-end development across an ESG intelligence platform
+                  spanning ESG Compass Suite, LevelUp Zero Net, and GreenShield.
                 </p>
               </div>
-             
+              <div className="w-full">
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-3">
+                  IVY STEM International Schools
+                </h1>
+                <p className="text-[#D9DCE3] mb-10">
+                  2024 · React Native Developer (Part-time · Remote).
+                  Contributed to a cross-platform mobile app for a school
+                  educational platform, including API integration and student
+                  and teacher flows.
+                </p>
+              </div>
             </div>
 
             {/* <!-- Section 2: Timeline Indicator --> */}
@@ -51,27 +65,42 @@ export default function Experience() {
                   <div className="bg-[#38bdf8] w-5 h-5 rounded-full"></div>
                 </div>
                 <div className="border-4 border-[#38bdf8] h-32 w-0 mx-auto"></div>
+                <div className="border-2 border-[#38bdf8] h-10 w-10 rounded-full flex justify-center items-center mx-auto">
+                  <div className="bg-[#38bdf8] w-5 h-5 rounded-full"></div>
+                </div>
+                <div className="border-4 border-[#38bdf8] h-32 w-0 mx-auto"></div>
                 <div className="bg-[#38bdf8] w-7 h-7 rounded-full mx-auto"></div>
               </div>
             </div>
 
             {/* <!-- Section 3: More Experience Details --> */}
-            <div className="flex flex-col  md:justify-center items-center">
-               <div> 
-                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
+            <div className="flex flex-col md:justify-center items-center mt-10">
+              <div className="w-full">
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-3">
+                  Freelance
+                </h1>
+                <p className="text-[#D9DCE3] mb-10">
+                  2023 — 2024 · Full-Stack Developer (Egypt). Delivered
+                  end-to-end web applications from e-commerce storefronts to
+                  appointment booking with React, Node.js/Express, MongoDB,
+                  PostgreSQL, and JWT auth.
+                </p>
+              </div>
+              <div className="w-full">
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-3">
                   GamifierSA
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  May. 2024 To June Front-end React Js Developer Intern at
+                  May. 2024 To June · Front-end React Js Developer Intern at
                   GamifierSA Company
                 </p>
               </div>
-              <div>
-                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-10">
+              <div className="w-full">
+                <h1 className="text-sky-400 font-bold text-lg md:text-2xl mb-3">
                   Itrax Academy
                 </h1>
                 <p className="text-[#D9DCE3] mb-10">
-                  Jan. 2020 To Mar. 2020 Front-end Developer Intern at Itrax
+                  Jan. 2020 To Mar. 2020 · Front-end Developer Intern at Itrax
                   Academy
                 </p>
               </div>

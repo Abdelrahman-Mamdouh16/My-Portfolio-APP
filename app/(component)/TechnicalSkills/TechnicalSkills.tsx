@@ -72,6 +72,24 @@ export default function TechnicalSkills() {
                   2-years of Experience Work with REST-APIS
                 </p>
               </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  TANSTACK QUERY &amp; REACT NATIVE (EXPO)
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  BILINGUAL ARABIC/ENGLISH UI &amp; RTL
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  ACCESSIBLE COMPONENTS
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
             </div>
 
             <div className="hidden md:flex justify-center">
@@ -171,6 +189,36 @@ export default function TechnicalSkills() {
                 <p className="text-white mb-5 mt-3">
                   1-year of Experience Work with Mantine
                 </p>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  NODE.JS / NESTJS / EXPRESS
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  POSTGRESQL / PRISMA / MONGODB / MONGOOSE
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  JWT AUTH &amp; REDIS
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  DOCKER / GITHUB ACTIONS CI/CD / GIT / VERCEL
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
+              </div>
+              <div>
+                <h1 className="text-[#38bdf8] font-bold text-xl md:text-2xl mb-3">
+                  VITEST &amp; PLAYWRIGHT
+                </h1>
+                <div className="border-4 w-full h-0 border-[#38bdf8] mb-5"></div>
               </div>
             </div>
           </div>

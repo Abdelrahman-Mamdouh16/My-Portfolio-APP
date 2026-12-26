@@ -8,9 +8,10 @@ import { Button } from "@headlessui/react";
 import { TbFileCv } from "react-icons/tb";
 export default function About() {
   const myData = [
-    { title: "Name", obj: "Abdelrahman Mamdouh" },
+    { title: "Name", obj: "Abdelrahman Mamdouh Mohamed" },
     { title: "Date Of Birth", obj: "16-10-2001" },
     { title: "Nationality", obj: "Egyptian" },
+    { title: "Location", obj: "Cairo, Egypt" },
     { title: "Phone", obj: "+201553739206 " },
     { title: "Email", obj: "abdelrahman.mamdouh.161020@gmail.com" },
   ];
@@ -34,9 +35,16 @@ export default function About() {
             <div className="w-full text-white flex flex-col lg:items-start text-center lg:text-start gap-5">
               <h1 className="text-2xl font-bold text-sky-400">ABOUT ME</h1>
               <p className="text-lg font-medium">
-                Frontend Developer with a very good experience in React , Nextjs
-                and other Frontend Tools always try to learn new Technologies
-                and always try to be better.
+                I&apos;m a Full-Stack Developer with 3 years of React and 2 years of
+                Node.js experience. I currently work remotely with Wingital
+                (Oman), where I build a multi-tenant ERP on Next.js and NestJS
+                and an e-commerce platform on React and Express.
+              </p>
+              <p className="text-base font-normal text-gray-200">
+                Before that, I worked remotely with SustainGRC in the UK on an
+                ESG platform, contributed to a school platform with IVY STEM,
+                and shipped freelance full-stack projects — with interfaces that
+                work seamlessly in both Arabic (RTL) and English.
               </p>
               {myData.map((item, idx) => (
                 <h1
