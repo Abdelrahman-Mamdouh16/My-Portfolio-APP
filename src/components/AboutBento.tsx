@@ -108,7 +108,6 @@ export default function AboutBento() {
 
   const stageRef = useRef<HTMLDivElement>(null);
   const techRef = useRef<HTMLDivElement>(null);
-  const photoCardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -129,17 +128,6 @@ export default function AboutBento() {
     target: techRef,
     offset: ["start 90%", "start 55%"],
   });
-
-  const { scrollYProgress: photoProgress } = useScroll({
-    target: photoCardRef,
-    offset: ["start end", "end start"],
-  });
-
-  const photoY = useTransform(
-    photoProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [-10, 10]
-  );
 
   // Sticky desktop sequential reveal:
   // 0% -> Overview only
@@ -191,7 +179,6 @@ export default function AboutBento() {
 
             {/* 2. Photo (appears on scroll) */}
             <motion.div
-              ref={photoCardRef}
               style={
                 enableStickyReveal
                   ? { opacity: photoRevealOpacity, y: photoRevealY }
@@ -200,18 +187,13 @@ export default function AboutBento() {
               className="order-2 md:order-2 md:col-span-1 md:row-span-2"
             >
               <div className="relative aspect-[4/5] h-full w-full overflow-hidden rounded-2xl border border-[#262626] bg-[#141414] transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[#22d3ee] motion-reduce:hover:translate-y-0 md:aspect-auto md:min-h-[260px]">
-                <motion.div
-                  style={{ y: photoY }}
-                  className="relative -top-3 h-[calc(100%+24px)] w-full"
-                >
-                  <Image
-                    src={profile.portraitPath}
-                    alt="Portrait of Abdelrahman Mamdouh"
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-top"
-                  />
-                </motion.div>
+                <Image
+                  src={profile.portraitPath}
+                  alt="Portrait of Abdelrahman Mamdouh"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover object-top"
+                />
               </div>
             </motion.div>
 
