@@ -20,7 +20,11 @@ function makePlaceholderSvg(initials: string, title: string): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
-export default function ImageTrail() {
+interface ImageTrailProps {
+  containerRef: React.RefObject<HTMLElement>;
+}
+
+export default function ImageTrail({ containerRef }: ImageTrailProps) {
   const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
   const poolIndexRef = useRef(0);
   const srcIndexRef = useRef(0);
@@ -38,6 +42,9 @@ export default function ImageTrail() {
   );
 
   useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!finePointer || reducedMotion) return;
@@ -64,7 +71,7 @@ export default function ImageTrail() {
             transform: "translate(-50%, -50%) scale(0.72)",
           },
           {
-            opacity: 0.85,
+            opacity: 0.9,
             transform: "translate(-50%, -50%) scale(1)",
             offset: 0.18,
           },
@@ -82,7 +89,10 @@ export default function ImageTrail() {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      pendingMoveRef.current = { x: e.clientX, y: e.clientY };
+      const rect = container.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      pendingMoveRef.current = { x, y };
 
       if (rafRef.current !== null) return;
       rafRef.current = window.requestAnimationFrame(() => {
@@ -102,19 +112,19 @@ export default function ImageTrail() {
       });
     };
 
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    container.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
+      container.removeEventListener("mousemove", handleMouseMove);
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
       }
     };
-  }, [trailSources]);
+  }, [containerRef, trailSources]);
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       aria-hidden="true"
     >
       {Array.from({ length: POOL_SIZE }).map((_, idx) => (
@@ -128,7 +138,7 @@ export default function ImageTrail() {
           alt=""
           width={176}
           height={132}
-          className="pointer-events-none fixed left-0 top-0 aspect-[4/3] w-44 rounded-2xl border border-[#262626] object-cover opacity-0 shadow-2xl"
+          className="pointer-events-none absolute left-0 top-0 aspect-[4/3] w-44 rounded-2xl border border-[#262626] object-cover opacity-0 shadow-2xl"
         />
       ))}
     </div>

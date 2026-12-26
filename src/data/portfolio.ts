@@ -163,9 +163,20 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
+    company: "Freelance",
+    role: "Full-Stack Developer",
+    period: "Jul 2025 – Oct 2026",
+    location: "Egypt",
+    highlights: [
+      "Delivered end-to-end web apps from e-commerce storefronts to appointment booking systems.",
+      "Built React front ends, Node.js/Express APIs, MongoDB & PostgreSQL data layers, and JWT authentication.",
+    ],
+    stack: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "JWT"],
+  },
+  {
     company: "SustainGRC",
     role: "React Developer",
-    period: "2024 – 2026",
+    period: "Apr 2024 – Jul 2025",
     location: "United Kingdom · Remote",
     highlights: [
       "Front-end development across an ESG intelligence platform spanning three modules: ESG Compass Suite, LevelUp Zero Net, and GreenShield.",
@@ -176,24 +187,13 @@ export const experience: ExperienceItem[] = [
   {
     company: "IVY STEM International Schools",
     role: "React Native Developer",
-    period: "2024",
+    period: "Dec 2024 – Apr 2025",
     location: "Part-time · Remote",
     highlights: [
       "Contributed to a cross-platform mobile app for a school educational platform.",
       "Implemented API integration and features for student and teacher flows.",
     ],
     stack: ["React Native", "Expo", "TypeScript"],
-  },
-  {
-    company: "Freelance",
-    role: "Full-Stack Developer",
-    period: "2023 – 2024",
-    location: "Egypt",
-    highlights: [
-      "Delivered end-to-end web apps from e-commerce storefronts to appointment booking systems.",
-      "Built React front ends, Node.js/Express APIs, MongoDB & PostgreSQL data layers, and JWT authentication.",
-    ],
-    stack: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "JWT"],
   },
   {
     company: "GamifierSA",

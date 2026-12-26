@@ -28,7 +28,7 @@ export default function ExperienceTimeline() {
         <div ref={containerRef} className="relative mt-12 pl-8 sm:pl-10">
           {/* Static background track */}
           <div
-            className="absolute bottom-2 left-2.5 top-2 w-px bg-[#262626] sm:left-3"
+            className="absolute bottom-2 left-[11px] top-2 w-[2px] bg-[#262626]"
             aria-hidden="true"
           />
           {/* Animated cyan progress line */}
@@ -37,7 +37,7 @@ export default function ExperienceTimeline() {
               scaleY: prefersReducedMotion ? 1 : lineScaleY,
               transformOrigin: "top",
             }}
-            className="absolute bottom-2 left-2.5 top-2 w-px bg-[#22d3ee] sm:left-3"
+            className="absolute bottom-2 left-[11px] top-2 w-[2px] bg-[#22d3ee]"
             aria-hidden="true"
           />
 
@@ -52,7 +52,7 @@ export default function ExperienceTimeline() {
                 className="relative rounded-2xl border border-[#262626] bg-[#141414] p-6 transition-colors duration-200 hover:border-[#22d3ee]"
               >
                 <span
-                  className="absolute -left-[27px] top-7 h-3 w-3 rounded-full border-2 border-[#22d3ee] bg-[#0a0a0a] sm:-left-[33px]"
+                  className="absolute -left-[26px] top-7 h-3 w-3 rounded-full border-2 border-[#22d3ee] bg-[#0a0a0a] sm:-left-[34px]"
                   aria-hidden="true"
                 />
 
