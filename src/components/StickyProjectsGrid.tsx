@@ -55,14 +55,40 @@ function archivedToTileData(item: ArchivedProjectItem, idx: number): GridTileDat
   };
 }
 
-const githubMoreTile: GridTileData = {
-  id: "github-more",
-  title: "40+ More Repositories",
-  initials: "GH",
-  category: "Open Source",
-  date: "GitHub",
-  subtitle: "React · Next.js · Node.js",
-};
+const extraTiles: GridTileData[] = [
+  {
+    id: "rtl-system",
+    title: "Bilingual RTL Design System",
+    initials: "RTL",
+    category: "Architecture",
+    date: "2026",
+    subtitle: "Arabic · English · Tailwind CSS",
+  },
+  {
+    id: "erp-backend",
+    title: "Multi-Tenant NestJS Core",
+    initials: "API",
+    category: "Backend",
+    date: "2026",
+    subtitle: "NestJS · Prisma · PostgreSQL",
+  },
+  {
+    id: "cicd-pipeline",
+    title: "Docker & CI/CD Workflows",
+    initials: "OPS",
+    category: "DevOps",
+    date: "2025",
+    subtitle: "Docker · GitHub Actions · Vitest",
+  },
+  {
+    id: "github-more",
+    title: "40+ More Repositories",
+    initials: "GH",
+    category: "Open Source",
+    date: "GitHub",
+    subtitle: "React · Next.js · Node.js",
+  },
+];
 
 function TileContent({ tile }: { tile: GridTileData }) {
   return (
@@ -107,17 +133,31 @@ function StickyRevealTile({
   tile,
   progress,
   revealIndex,
+  initiallyVisible,
 }: {
   tile: GridTileData;
   progress: MotionValue<number>;
   revealIndex: number;
+  initiallyVisible: boolean;
 }) {
-  const start = 0.02 + revealIndex * 0.045;
-  const end = Math.min(start + 0.12, 0.88);
+  const start = initiallyVisible ? 0.06 : 0.1 + (revealIndex - 6) * 0.05;
+  const end = Math.min(start + 0.16, 0.85);
 
-  const opacity = useTransform(progress, [start, end], [0, 1]);
-  const scale = useTransform(progress, [start, end], [0.9, 1]);
-  const y = useTransform(progress, [start, end], [24, 0]);
+  const opacity = useTransform(
+    progress,
+    [0, start, end],
+    initiallyVisible ? [0.35, 0.35, 1] : [0, 0, 1]
+  );
+  const scale = useTransform(
+    progress,
+    [0, start, end],
+    initiallyVisible ? [1, 1, 1] : [0.92, 0.92, 1]
+  );
+  const y = useTransform(
+    progress,
+    [0, start, end],
+    initiallyVisible ? [0, 0, 0] : [20, 20, 0]
+  );
 
   return (
     <motion.div style={{ opacity, scale, y }}>
@@ -135,21 +175,22 @@ export default function StickyProjectsGrid() {
     offset: ["start start", "end end"],
   });
 
-  const col1Y = useTransform(scrollYProgress, [0, 1], ["0%", "-28%"]);
-  const col2Y = useTransform(scrollYProgress, [0, 1], ["-28%", "0%"]);
-  const col3Y = useTransform(scrollYProgress, [0, 1], ["0%", "-34%"]);
-  const gridScale = useTransform(scrollYProgress, [0, 0.7], [1.06, 0.88]);
+  // Hold position briefly on entry (0 -> 0.12), then glide smoothly through 1.0
+  const col1Y = useTransform(scrollYProgress, [0, 0.12, 1], ["0%", "0%", "-22%"]);
+  const col2Y = useTransform(scrollYProgress, [0, 0.12, 1], ["-22%", "-22%", "0%"]);
+  const col3Y = useTransform(scrollYProgress, [0, 0.12, 1], ["0%", "0%", "-22%"]);
+  const gridScale = useTransform(scrollYProgress, [0, 0.12, 0.75], [1.04, 1.04, 0.88]);
   const titleOpacity = useTransform(
     scrollYProgress,
-    [0, 0.15, 0.82, 1],
-    [0, 1, 1, 0]
+    [0, 0.16, 0.82, 1],
+    [0.45, 1, 1, 0]
   );
 
-  // 15 unique tiles (8 featured/main + 6 archived + 1 GitHub CTA) = 5 per column
+  // 18 unique tiles (8 main + 6 archived + 4 extra) = 6 per column
   const allTiles: GridTileData[] = [
     ...projects.slice(0, 8).map(toTileData),
     ...archivedProjects.map(archivedToTileData),
-    githubMoreTile,
+    ...extraTiles,
   ];
 
   const col1 = allTiles.filter((_, idx) => idx % 3 === 0);
@@ -203,6 +244,7 @@ export default function StickyProjectsGrid() {
                 tile={tile}
                 progress={scrollYProgress}
                 revealIndex={rowIdx * 3}
+                initiallyVisible={rowIdx < 2}
               />
             ))}
           </motion.div>
@@ -213,6 +255,7 @@ export default function StickyProjectsGrid() {
                 tile={tile}
                 progress={scrollYProgress}
                 revealIndex={rowIdx * 3 + 1}
+                initiallyVisible={rowIdx < 2}
               />
             ))}
           </motion.div>
@@ -223,6 +266,7 @@ export default function StickyProjectsGrid() {
                 tile={tile}
                 progress={scrollYProgress}
                 revealIndex={rowIdx * 3 + 2}
+                initiallyVisible={rowIdx < 2}
               />
             ))}
           </motion.div>
