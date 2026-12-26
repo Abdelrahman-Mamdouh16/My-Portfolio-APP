@@ -12,7 +12,7 @@
   - `public/` — Static assets (`photo_2024-08-12_15-29-43.jpg`, `Abdelrahman-Mamdouh-CV.pdf` legacy fallback).
 
 ## 2. Approved Stack & Dependency Lock
-- **Framework:** Next.js `14.2.5` (App Router, `next dev --turbo` for dev).
+- **Framework:** Next.js `14.2.5` (App Router, `next dev` for stable Fast Refresh on Windows).
 - **Language:** TypeScript `^5` (`strict: true`).
 - **Styling:** Tailwind CSS `^3.4.1` (custom tokens in `tailwind.config.ts`).
 - **Animation & Icons:** `framer-motion` `^11.3.31`, `react-icons` `^5.2.1`.
