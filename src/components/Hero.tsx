@@ -41,8 +41,9 @@ export default function Hero() {
               View projects
             </a>
             <a
-              href={profile.cvPath}
-              download="Abdelrahman-Mamdouh-CV.pdf"
+              href={profile.cvDownloadUrl}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[#262626] bg-[#141414]/90 px-5 py-3 text-sm font-medium text-[#ededed] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
             >
               <HiOutlineArrowDownTray className="h-4 w-4" aria-hidden="true" />

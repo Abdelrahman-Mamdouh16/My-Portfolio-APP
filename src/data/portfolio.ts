@@ -50,7 +50,10 @@ export const profile = {
   bio: "I'm a Full-Stack Developer with 3 years of React and 2 years of Node.js experience. I currently work remotely with Wingital (Oman), building a multi-tenant ERP on Next.js and NestJS and an e-commerce platform on React and Express. Before that I worked remotely with SustainGRC (UK) on an ESG platform, contributed to a school platform with IVY STEM, and shipped freelance full-stack projects — with interfaces that work seamlessly in both Arabic (RTL) and English.",
   location: "Cairo, Egypt · Open to remote",
   email: "abdelrahman.mamdouh.161020@gmail.com",
-  cvPath: "/Abdelrahman-Mamdouh-CV.pdf",
+  cvPath:
+    "https://drive.google.com/file/d/1zFPL3aa3VoVLj-fW-Zl4_2FW_IgtSw3g/view?usp=drivesdk",
+  cvDownloadUrl:
+    "https://drive.google.com/uc?export=download&id=1zFPL3aa3VoVLj-fW-Zl4_2FW_IgtSw3g",
   portraitPath: "/photo_2024-08-12_15-29-43.jpg",
   education: {
     degree: "B.Sc. Computer Information & AI (Computer Science major)",
