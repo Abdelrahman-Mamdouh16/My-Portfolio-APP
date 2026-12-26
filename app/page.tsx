@@ -1,18 +1,20 @@
-import React from 'react'
-import About from './(component)/About/About'
-import Home from './(component)/Home/Home'
-import Education from './(component)/Experience/Experience'
-import TechnicalSkills from './(component)/TechnicalSkills/TechnicalSkills'
-import Projects from './(component)/Projects/Projects'
+import React from "react";
+import Hero from "@/src/components/Hero";
+import AboutBento from "@/src/components/AboutBento";
+import ExperienceTimeline from "@/src/components/ExperienceTimeline";
+import StickyProjectsGrid from "@/src/components/StickyProjectsGrid";
+import ProjectsSection from "@/src/components/ProjectsSection";
+import ContactSection from "@/src/components/ContactSection";
 
-export default function page() {
+export default function HomePage() {
   return (
     <>
-      <Home/>
-      <About/>
-      <Education/>
-      <TechnicalSkills/>
-      <Projects/>
+      <Hero />
+      <AboutBento />
+      <ExperienceTimeline />
+      <StickyProjectsGrid />
+      <ProjectsSection />
+      <ContactSection />
     </>
-  )
+  );
 }
