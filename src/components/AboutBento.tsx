@@ -193,13 +193,13 @@ export default function AboutBento() {
           {/* Location Card (1 col) */}
           <motion.div
             {...cardMotionProps}
-            className={`${cardClass} flex flex-col justify-between`}
+            className={`${cardClass} flex flex-col gap-4`}
           >
             <HiOutlineMapPin
               className="h-5 w-5 text-[#22d3ee]"
               aria-hidden="true"
             />
-            <div className="mt-6">
+            <div>
               <p className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
                 Location
               </p>
@@ -212,13 +212,13 @@ export default function AboutBento() {
           {/* Education Card (1 col) */}
           <motion.div
             {...cardMotionProps}
-            className={`${cardClass} flex flex-col justify-between`}
+            className={`${cardClass} flex flex-col gap-4`}
           >
             <HiOutlineAcademicCap
               className="h-5 w-5 text-[#22d3ee]"
               aria-hidden="true"
             />
-            <div className="mt-6">
+            <div>
               <p className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
                 Education
               </p>
@@ -234,7 +234,7 @@ export default function AboutBento() {
           {/* Military Service Card (2 cols) */}
           <motion.div
             {...cardMotionProps}
-            className={`${cardClass} flex flex-col justify-between sm:col-span-2`}
+            className={`${cardClass} flex flex-col gap-4 sm:col-span-2`}
           >
             <div className="flex items-center justify-between">
               <HiOutlineShieldCheck
@@ -245,7 +245,7 @@ export default function AboutBento() {
                 {profile.militaryService.period}
               </span>
             </div>
-            <div className="mt-6">
+            <div>
               <p className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
                 Military service
               </p>
