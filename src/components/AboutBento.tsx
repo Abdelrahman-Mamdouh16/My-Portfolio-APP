@@ -109,7 +109,7 @@ export default function AboutBento() {
   const photoY = useTransform(
     scrollYProgress,
     [0, 1],
-    prefersReducedMotion ? [0, 0] : [-16, 16]
+    prefersReducedMotion ? [0, 0] : [0, 20]
   );
 
   const cardMotionProps = prefersReducedMotion
@@ -163,7 +163,7 @@ export default function AboutBento() {
                 alt="Portrait of Abdelrahman Mamdouh"
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="scale-110 object-cover object-top"
+                className="origin-top scale-110 object-cover object-top"
               />
             </motion.div>
           </motion.div>
@@ -287,9 +287,8 @@ export default function AboutBento() {
               Tech stack
             </span>
             <div className="mt-5 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              <div className="space-y-6">
+              <div>
                 <SkillGroupBlock category="Frontend" />
-                <SkillGroupBlock category="Other" />
               </div>
               <div className="space-y-6">
                 <SkillGroupBlock category="Backend" />
@@ -298,6 +297,9 @@ export default function AboutBento() {
               <div className="space-y-6 md:col-span-2 lg:col-span-1">
                 <SkillGroupBlock category="Mobile" />
                 <SkillGroupBlock category="DevOps & Testing" />
+              </div>
+              <div className="border-t border-[#262626] pt-6 md:col-span-2 lg:col-span-3">
+                <SkillGroupBlock category="Other" />
               </div>
             </div>
           </motion.div>

@@ -89,7 +89,7 @@ export default function Navbar() {
             href={profile.cvPath}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-[10px] border border-[#262626] bg-[#141414] px-3.5 py-2 text-sm font-medium text-[#ededed] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+            className="inline-flex items-center gap-2 rounded-[10px] border border-[#262626] bg-[#141414] px-3.5 py-2 text-sm font-medium text-[#ededed] transition-colors hover:border-[#22d3ee]/60 hover:bg-[#1a1a1a]"
           >
             <HiOutlineArrowDownTray className="h-4 w-4" aria-hidden="true" />
             <span>Resume</span>
