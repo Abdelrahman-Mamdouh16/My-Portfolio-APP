@@ -1,4 +1,4 @@
-export type ProjectCategory = "Full-Stack" | "Frontend" | "Mobile";
+export type ProjectCategory = "Full-Stack" | "Backend" | "Frontend" | "Mobile";
 
 export interface SocialLink {
   label: "GitHub" | "LinkedIn" | "WhatsApp" | "Email";
@@ -107,8 +107,11 @@ export const skillGroups: SkillGroup[] = [
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",
+      "shadcn/ui",
       "Redux Toolkit",
       "TanStack Query",
+      "React Hook Form",
+      "Zod",
       "Material UI",
       "Mantine",
       "Bootstrap",
@@ -116,7 +119,16 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Backend",
-    items: ["Node.js", "NestJS", "Express", "REST APIs", "JWT Auth", "Redis"],
+    items: [
+      "Node.js",
+      "NestJS",
+      "Express",
+      "REST APIs",
+      "Socket.IO",
+      "Swagger / OpenAPI",
+      "JWT Auth",
+      "Redis",
+    ],
   },
   {
     category: "Database",
@@ -130,16 +142,23 @@ export const skillGroups: SkillGroup[] = [
     category: "DevOps & Testing",
     items: [
       "Docker",
+      "Turborepo",
       "GitHub Actions CI/CD",
       "Git",
       "Vercel",
       "Vitest",
+      "Jest",
+      "Supertest",
       "Playwright",
     ],
   },
   {
     category: "Other",
-    items: ["Bilingual Arabic/English UI & RTL", "Accessible components"],
+    items: [
+      "Bilingual Arabic/English UI & RTL",
+      "Gemini AI",
+      "Accessible components",
+    ],
   },
 ];
 
@@ -239,7 +258,6 @@ export const projects: ProjectItem[] = [
       "Redis",
       "Docker",
     ],
-    // TODO: add liveUrl / githubUrl if public
   },
   {
     id: "rosetech-ecommerce",
@@ -251,7 +269,81 @@ export const projects: ProjectItem[] = [
     description:
       "Full E-commerce platform for the Omani market with product catalog, cart and checkout flows, and an admin dashboard over an Express API.",
     stack: ["React", "Vite", "Express 5", "MongoDB", "TypeScript"],
-    // TODO: add liveUrl / githubUrl if public
+  },
+  {
+    id: "sigha",
+    title: "Sigha — AI Legal Document Generator",
+    initials: "SG+",
+    date: "Sep 2026",
+    category: "Full-Stack",
+    featured: true,
+    description:
+      "Arabic-first AI-assisted legal document draft generator (Gemini AI + deterministic fallback) with multi-step forms, A4 preview, and print-ready Arabic PDF export.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Gemini AI",
+      "Puppeteer",
+      "Vitest",
+    ],
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/sigha",
+    liveUrl: "https://sigha-beige.vercel.app",
+  },
+  {
+    id: "projectflow",
+    title: "ProjectFlow — Monorepo Task Tracker",
+    initials: "PF",
+    date: "Sep 2026",
+    category: "Full-Stack",
+    featured: true,
+    description:
+      "Full-Stack project and task tracker monorepo (Organizations, Projects, Tasks, and discussion threads) built with NestJS 11, Next.js 16, MongoDB, and Jest/Supertest.",
+    stack: [
+      "Turborepo",
+      "Next.js 16",
+      "NestJS 11",
+      "MongoDB",
+      "TanStack Query",
+      "Zod",
+    ],
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/Full-Stack-Assessment-Task",
+    liveUrl: "https://web-omega-beryl-38.vercel.app",
+  },
+  {
+    id: "appointment-booking-api",
+    title: "Appointment Booking API",
+    initials: "ABA",
+    date: "Sep 2026",
+    category: "Backend",
+    description:
+      "Real-time appointment slot booking and cancellation API with Socket.IO live state broadcasts, Prisma persistence, OpenAPI/Swagger UI docs, and Vitest.",
+    stack: ["Node.js", "TypeScript", "Express", "Prisma", "Socket.IO", "Swagger"],
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/Appointment-Booking-API",
+  },
+  {
+    id: "ecommerce-backend-api",
+    title: "E-commerce Backend API",
+    initials: "ECA",
+    date: "Aug 2026",
+    category: "Backend",
+    description:
+      "TypeScript E-commerce REST API with JWT auth, Cloudinary media uploads via Multer, voucher codes, Joi validation, and Nodemailer notifications.",
+    stack: ["Node.js", "TypeScript", "Express", "MongoDB", "Cloudinary", "JWT"],
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/Ecommerce-App",
+    liveUrl: "https://ecommerce-app-eight-azure.vercel.app",
+  },
+  {
+    id: "user-data-handling",
+    title: "User Data Handling API",
+    initials: "UDH",
+    date: "Aug 2026",
+    category: "Backend",
+    description:
+      "RESTful API for user profile management with JWT authentication, role-based access control (admin/user), Joi validation, and Vitest test suite.",
+    stack: ["Node.js", "TypeScript", "Express", "MongoDB", "JWT", "Vitest"],
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/UserDataHandling",
+    liveUrl: "https://user-data-handling-teal.vercel.app/",
   },
   {
     id: "clothes-shop",
@@ -262,7 +354,8 @@ export const projects: ProjectItem[] = [
     description:
       "Full-Stack E-commerce application with product browsing, cart system, analytics charts, and reusable UI components.",
     stack: ["React", "Vite", "Mantine", "Tailwind CSS", "Axios", "Chart.js"],
-    // TODO: add githubUrl / liveUrl
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/clothesShop",
+    liveUrl: "https://clothes-shop-murex.vercel.app",
   },
   {
     id: "sustaingrc",
@@ -273,7 +366,6 @@ export const projects: ProjectItem[] = [
     description:
       "ESG intelligence platform across ESG Compass Suite, LevelUp Zero Net, and GreenShield for assessments, decarbonization, and financial reporting.",
     stack: ["React", "Vite", "TypeScript", "Mantine", "Tailwind CSS", "Chart.js"],
-    // TODO: add liveUrl if public
   },
   {
     id: "school-mobile",
@@ -284,7 +376,6 @@ export const projects: ProjectItem[] = [
     description:
       "Cross-platform mobile app for IVY STEM International Schools with API integration and dedicated student and teacher flows.",
     stack: ["React Native", "Expo", "TypeScript"],
-    // TODO: add githubUrl / liveUrl if public
   },
   {
     id: "online-doc",
@@ -302,7 +393,8 @@ export const projects: ProjectItem[] = [
       "MongoDB",
       "JWT",
     ],
-    // TODO: add githubUrl / liveUrl
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/Online-Doc-App",
+    liveUrl: "https://online-doc-app.vercel.app",
   },
   {
     id: "fresh-cart",
@@ -313,7 +405,8 @@ export const projects: ProjectItem[] = [
     description:
       "E-commerce storefront with product browsing, filtering, and shopping cart features powered by Redux Toolkit and REST APIs.",
     stack: ["React", "Redux Toolkit", "Bootstrap", "Axios"],
-    // TODO: add githubUrl / liveUrl
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/Fresh-Cart-main_v2_final",
+    liveUrl: "https://fresh-cart-main-v2-final.vercel.app",
   },
   {
     id: "blog-app",
@@ -324,7 +417,8 @@ export const projects: ProjectItem[] = [
     description:
       "Full-Stack Next.js blog application supporting create, edit, delete, and view workflows with form validation.",
     stack: ["Next.js", "React", "TypeScript", "Formik", "Sass"],
-    // TODO: add githubUrl / liveUrl
+    githubUrl: "https://github.com/Abdelrahman-Mamdouh16/Blog-Application-Task",
+    liveUrl: "https://blog-application-task.vercel.app",
   },
 ];
 

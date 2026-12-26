@@ -11,7 +11,13 @@ import {
 import { HiOutlineArrowTopRightOnSquare, HiOutlineCodeBracket } from "react-icons/hi2";
 
 type FilterTab = "All" | ProjectCategory;
-const filterTabs: FilterTab[] = ["All", "Full-Stack", "Frontend", "Mobile"];
+const filterTabs: FilterTab[] = [
+  "All",
+  "Full-Stack",
+  "Backend",
+  "Frontend",
+  "Mobile",
+];
 
 function ProjectCard({
   project,
