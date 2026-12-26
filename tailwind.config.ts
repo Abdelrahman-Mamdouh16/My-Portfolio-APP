@@ -5,24 +5,21 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-        heroImg: "url(public/cover1.jpg) ",
-      },
       colors: {
-        RoyalBlueDark: '#0C1755',
-        Indigodye: '#00467A',
-        BabyBlueEye: '#A1C6EA',
-        HoneyYellow: '#FFB400',
-        RoseMadder: '#DF2935',
+        bg: "#0a0a0a",
+        surface: "#141414",
+        border: "#262626",
+        ink: "#ededed",
+        muted: "#a1a1a1",
+        accent: "#22d3ee",
       },
     },
   },
   plugins: [],
 };
+
 export default config;
