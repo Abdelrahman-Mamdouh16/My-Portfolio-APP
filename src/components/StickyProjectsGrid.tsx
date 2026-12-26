@@ -9,7 +9,12 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { projects, type ProjectItem } from "@/src/data/portfolio";
+import {
+  archivedProjects,
+  projects,
+  type ArchivedProjectItem,
+  type ProjectItem,
+} from "@/src/data/portfolio";
 
 interface GridTileData {
   id: string;
@@ -30,6 +35,23 @@ function toTileData(project: ProjectItem): GridTileData {
     date: project.date,
     subtitle: project.stack.slice(0, 3).join(" · "),
     image: project.image,
+  };
+}
+
+function archivedToTileData(item: ArchivedProjectItem, idx: number): GridTileData {
+  const words = item.title.replace(/[^a-zA-Z0-9\s]/g, " ").trim().split(/\s+/);
+  const initials =
+    words.length >= 2
+      ? `${words[0][0]}${words[1][0]}`.toUpperCase()
+      : item.title.slice(0, 3).toUpperCase();
+
+  return {
+    id: `archived-${idx}`,
+    title: item.title,
+    initials,
+    category: "Archive",
+    date: item.date,
+    subtitle: item.stack.slice(0, 3).join(" · "),
   };
 }
 
@@ -90,8 +112,8 @@ function StickyRevealTile({
   progress: MotionValue<number>;
   revealIndex: number;
 }) {
-  const start = 0.04 + revealIndex * 0.08;
-  const end = Math.min(start + 0.14, 0.88);
+  const start = 0.02 + revealIndex * 0.045;
+  const end = Math.min(start + 0.12, 0.88);
 
   const opacity = useTransform(progress, [start, end], [0, 1]);
   const scale = useTransform(progress, [start, end], [0.9, 1]);
@@ -113,24 +135,26 @@ export default function StickyProjectsGrid() {
     offset: ["start start", "end end"],
   });
 
-  const col1Y = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
-  const col2Y = useTransform(scrollYProgress, [0, 1], ["-18%", "0%"]);
-  const col3Y = useTransform(scrollYProgress, [0, 1], ["0%", "-24%"]);
-  const gridScale = useTransform(scrollYProgress, [0, 0.7], [1.06, 0.9]);
+  const col1Y = useTransform(scrollYProgress, [0, 1], ["0%", "-28%"]);
+  const col2Y = useTransform(scrollYProgress, [0, 1], ["-28%", "0%"]);
+  const col3Y = useTransform(scrollYProgress, [0, 1], ["0%", "-34%"]);
+  const gridScale = useTransform(scrollYProgress, [0, 0.7], [1.06, 0.88]);
   const titleOpacity = useTransform(
     scrollYProgress,
     [0, 0.15, 0.82, 1],
     [0, 1, 1, 0]
   );
 
+  // 15 unique tiles (8 featured/main + 6 archived + 1 GitHub CTA) = 5 per column
   const allTiles: GridTileData[] = [
     ...projects.slice(0, 8).map(toTileData),
+    ...archivedProjects.map(archivedToTileData),
     githubMoreTile,
   ];
 
-  const col1 = [allTiles[0], allTiles[3], allTiles[6]];
-  const col2 = [allTiles[1], allTiles[4], allTiles[7]];
-  const col3 = [allTiles[2], allTiles[5], allTiles[8]];
+  const col1 = allTiles.filter((_, idx) => idx % 3 === 0);
+  const col2 = allTiles.filter((_, idx) => idx % 3 === 1);
+  const col3 = allTiles.filter((_, idx) => idx % 3 === 2);
 
   if (prefersReducedMotion) {
     return (
@@ -170,9 +194,9 @@ export default function StickyProjectsGrid() {
       <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
         <motion.div
           style={{ scale: gridScale }}
-          className="mx-auto grid w-full max-w-[1200px] grid-cols-3 gap-6 px-6"
+          className="mx-auto grid w-full max-w-[1200px] grid-cols-3 gap-5 px-6"
         >
-          <motion.div style={{ y: col1Y }} className="space-y-6">
+          <motion.div style={{ y: col1Y }} className="space-y-5">
             {col1.map((tile, rowIdx) => (
               <StickyRevealTile
                 key={tile.id}
@@ -182,7 +206,7 @@ export default function StickyProjectsGrid() {
               />
             ))}
           </motion.div>
-          <motion.div style={{ y: col2Y }} className="space-y-6">
+          <motion.div style={{ y: col2Y }} className="space-y-5">
             {col2.map((tile, rowIdx) => (
               <StickyRevealTile
                 key={tile.id}
@@ -192,7 +216,7 @@ export default function StickyProjectsGrid() {
               />
             ))}
           </motion.div>
-          <motion.div style={{ y: col3Y }} className="space-y-6">
+          <motion.div style={{ y: col3Y }} className="space-y-5">
             {col3.map((tile, rowIdx) => (
               <StickyRevealTile
                 key={tile.id}
