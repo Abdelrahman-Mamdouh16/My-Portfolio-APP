@@ -6,22 +6,22 @@ import Footer from "@/src/components/Footer";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
+const description =
+  "Full-Stack Developer building bilingual (Arabic/English) web apps with Next.js, NestJS, React, Node.js, PostgreSQL, and MongoDB.";
+
 export const metadata: Metadata = {
   title: "Abdelrahman Mamdouh — Full-Stack Developer",
-  description:
-    "Full-Stack Developer building bilingual (Arabic/English) web apps with Next.js, NestJS, React, Node.js, PostgreSQL, and MongoDB.",
+  description,
   openGraph: {
     title: "Abdelrahman Mamdouh — Full-Stack Developer",
-    description:
-      "Full-Stack Developer building bilingual (Arabic/English) web apps with Next.js, NestJS, React, Node.js, PostgreSQL, and MongoDB.",
+    description,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "Abdelrahman Mamdouh — Full-Stack Developer",
-    description:
-      "Full-Stack Developer building bilingual (Arabic/English) web apps with Next.js, NestJS, and React.",
+    description,
   },
 };
 

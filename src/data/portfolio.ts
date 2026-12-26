@@ -30,7 +30,7 @@ export interface ProjectItem {
   stack: string[];
   image?: string;
   liveUrl?: string;
-  codeUrl?: string;
+  githubUrl?: string;
 }
 
 export interface ArchivedProjectItem {
@@ -47,7 +47,7 @@ export const profile = {
   role: "Full-Stack Developer",
   heroSubtitle:
     "Full-Stack Developer building bilingual (Arabic/English) web apps with Next.js, NestJS and React.",
-  bio: "I'm a Full-Stack Developer with 3 years of React and 2 years of Node.js experience. I currently work remotely with Wingital (Oman), building a multi-tenant ERP on Next.js and NestJS and an e-commerce platform on React and Express. Before that I worked remotely with SustainGRC (UK) on an ESG platform, contributed to a school platform with IVY STEM, and shipped freelance full-stack projects — with interfaces that work seamlessly in both Arabic (RTL) and English.",
+  bio: "I'm a Full-Stack Developer with 3 years of React and 2 years of Node.js experience. I currently work remotely with Wingital (Oman), building a multi-tenant ERP on Next.js and NestJS and an E-commerce platform on React and Express. Before that I worked remotely with SustainGRC (UK) on an ESG platform, contributed to a school platform with IVY STEM, and shipped freelance Full-Stack projects — with interfaces that work seamlessly in both Arabic (RTL) and English.",
   location: "Cairo, Egypt · Open to remote",
   email: "abdelrahman.mamdouh.161020@gmail.com",
   cvPath:
@@ -60,7 +60,7 @@ export const profile = {
     institution: "MTI University",
   },
   militaryService: {
-    title: "Military Service, Egypt",
+    title: "Egyptian Armed Forces",
     period: "04/2025 to 06/2026",
     note: "'Good Role Model' distinction",
   },
@@ -68,8 +68,8 @@ export const profile = {
 
 export const stats = [
   { value: "3+", label: "Years experience" },
-  { value: "50+", label: "Projects" },
-  { value: "4", label: "Companies" },
+  { value: "50+", label: "Projects", href: "#projects-github" },
+  { value: "5", label: "Companies" },
 ] as const;
 
 export const navItems = [
@@ -151,7 +151,7 @@ export const experience: ExperienceItem[] = [
     location: "Oman · Remote",
     highlights: [
       "Multi-tenant ERP built with Next.js 16, NestJS 11, and Prisma/PostgreSQL.",
-      "ROSETECH e-commerce platform built with React/Vite, Express 5, and MongoDB.",
+      "ROSETECH E-commerce platform built with React/Vite, Express 5, and MongoDB.",
       "Bilingual Arabic/English interfaces with full RTL layout support.",
     ],
     stack: [
@@ -171,7 +171,7 @@ export const experience: ExperienceItem[] = [
     period: "Jul 2025 – Oct 2026",
     location: "Egypt",
     highlights: [
-      "Delivered end-to-end web apps from e-commerce storefronts to appointment booking systems.",
+      "Delivered end-to-end web apps from E-commerce storefronts to appointment booking systems.",
       "Built React front ends, Node.js/Express APIs, MongoDB & PostgreSQL data layers, and JWT authentication.",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB", "PostgreSQL", "JWT"],
@@ -182,7 +182,7 @@ export const experience: ExperienceItem[] = [
     period: "Apr 2024 – Jul 2025",
     location: "United Kingdom · Remote",
     highlights: [
-      "Front-end development across an ESG intelligence platform spanning three modules: ESG Compass Suite, LevelUp Zero Net, and GreenShield.",
+      "Frontend development across an ESG intelligence platform spanning three modules: ESG Compass Suite, LevelUp Zero Net, and GreenShield.",
       "Built assessment, decarbonization tracking, and financial services reporting interfaces.",
     ],
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS", "Mantine", "Chart.js"],
@@ -200,17 +200,17 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: "GamifierSA",
-    role: "Front-end React Developer Intern",
+    role: "Frontend React Developer Intern",
     period: "May 2024 – Jun 2024",
     location: "Remote",
     highlights: [
-      "Built responsive front-end interfaces and interactive UI components with React.",
+      "Built responsive Frontend interfaces and interactive UI components with React.",
     ],
     stack: ["React", "JavaScript", "Sass"],
   },
   {
     company: "Itrax Academy",
-    role: "Front-end Developer Intern",
+    role: "Frontend Developer Intern",
     period: "Jan 2020 – Mar 2020",
     location: "Egypt",
     highlights: [
@@ -225,7 +225,7 @@ export const projects: ProjectItem[] = [
     id: "wingital-erp",
     title: "Multi-Tenant ERP — Wingital",
     initials: "ERP",
-    date: "2026 – Present",
+    date: "Nov 2026 – Present",
     category: "Full-Stack",
     featured: true,
     description:
@@ -239,17 +239,19 @@ export const projects: ProjectItem[] = [
       "Redis",
       "Docker",
     ],
+    // TODO: add liveUrl / githubUrl if public
   },
   {
     id: "rosetech-ecommerce",
-    title: "ROSETECH E-Commerce Platform",
+    title: "ROSETECH E-commerce Platform",
     initials: "RT",
-    date: "2026 – Present",
+    date: "Nov 2026 – Present",
     category: "Full-Stack",
     featured: true,
     description:
-      "Full e-commerce platform for the Omani market with product catalog, cart and checkout flows, and an admin dashboard over an Express API.",
+      "Full E-commerce platform for the Omani market with product catalog, cart and checkout flows, and an admin dashboard over an Express API.",
     stack: ["React", "Vite", "Express 5", "MongoDB", "TypeScript"],
+    // TODO: add liveUrl / githubUrl if public
   },
   {
     id: "clothes-shop",
@@ -258,8 +260,9 @@ export const projects: ProjectItem[] = [
     date: "Jun 2026",
     category: "Full-Stack",
     description:
-      "Full-stack e-commerce application with product browsing, cart system, analytics charts, and reusable UI components.",
+      "Full-Stack E-commerce application with product browsing, cart system, analytics charts, and reusable UI components.",
     stack: ["React", "Vite", "Mantine", "Tailwind CSS", "Axios", "Chart.js"],
+    // TODO: add githubUrl / liveUrl
   },
   {
     id: "sustaingrc",
@@ -270,6 +273,7 @@ export const projects: ProjectItem[] = [
     description:
       "ESG intelligence platform across ESG Compass Suite, LevelUp Zero Net, and GreenShield for assessments, decarbonization, and financial reporting.",
     stack: ["React", "Vite", "TypeScript", "Mantine", "Tailwind CSS", "Chart.js"],
+    // TODO: add liveUrl if public
   },
   {
     id: "school-mobile",
@@ -280,6 +284,7 @@ export const projects: ProjectItem[] = [
     description:
       "Cross-platform mobile app for IVY STEM International Schools with API integration and dedicated student and teacher flows.",
     stack: ["React Native", "Expo", "TypeScript"],
+    // TODO: add githubUrl / liveUrl if public
   },
   {
     id: "online-doc",
@@ -288,7 +293,7 @@ export const projects: ProjectItem[] = [
     date: "Jan 2024",
     category: "Full-Stack",
     description:
-      "Full-stack doctor appointment booking platform (React frontend + Node.js/Express/MongoDB backend) with doctor search, JWT auth, and email notifications.",
+      "Full-Stack doctor appointment booking platform (React frontend + Node.js/Express/MongoDB backend) with doctor search, JWT auth, and email notifications.",
     stack: [
       "React",
       "Redux Toolkit",
@@ -297,6 +302,7 @@ export const projects: ProjectItem[] = [
       "MongoDB",
       "JWT",
     ],
+    // TODO: add githubUrl / liveUrl
   },
   {
     id: "fresh-cart",
@@ -307,6 +313,7 @@ export const projects: ProjectItem[] = [
     description:
       "E-commerce storefront with product browsing, filtering, and shopping cart features powered by Redux Toolkit and REST APIs.",
     stack: ["React", "Redux Toolkit", "Bootstrap", "Axios"],
+    // TODO: add githubUrl / liveUrl
   },
   {
     id: "blog-app",
@@ -315,8 +322,9 @@ export const projects: ProjectItem[] = [
     date: "May 2024",
     category: "Full-Stack",
     description:
-      "Full-stack Next.js blog application supporting create, edit, delete, and view workflows with form validation.",
+      "Full-Stack Next.js blog application supporting create, edit, delete, and view workflows with form validation.",
     stack: ["Next.js", "React", "TypeScript", "Formik", "Sass"],
+    // TODO: add githubUrl / liveUrl
   },
 ];
 

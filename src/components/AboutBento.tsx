@@ -218,16 +218,35 @@ export default function AboutBento() {
               Highlights
             </span>
             <div className="mt-4 grid grid-cols-3 gap-4">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-2xl font-semibold text-[#ededed] sm:text-3xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-xs text-[#a1a1a1] sm:text-sm">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+              {stats.map((stat) => {
+                const content = (
+                  <>
+                    <p className="text-2xl font-semibold text-[#ededed] sm:text-3xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#a1a1a1] sm:text-sm">
+                      {stat.label}
+                    </p>
+                  </>
+                );
+
+                return "href" in stat && stat.href ? (
+                  <a
+                    key={stat.label}
+                    href={stat.href}
+                    className="group block rounded-[10px] transition-colors hover:text-[#22d3ee]"
+                  >
+                    <p className="text-2xl font-semibold text-[#ededed] transition-colors group-hover:text-[#22d3ee] sm:text-3xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#a1a1a1] underline-offset-4 group-hover:underline sm:text-sm">
+                      {stat.label}
+                    </p>
+                  </a>
+                ) : (
+                  <div key={stat.label}>{content}</div>
+                );
+              })}
             </div>
           </motion.div>
 

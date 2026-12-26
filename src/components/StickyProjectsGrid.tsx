@@ -18,11 +18,14 @@ function GridTile({ project }: { project: ProjectItem }) {
         />
       ) : (
         <div className="flex h-full w-full flex-col justify-between p-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <span className="rounded-[10px] border border-[#262626] bg-[#0a0a0a] px-2.5 py-1 text-xs text-[#a1a1a1]">
               {project.category}
             </span>
-            <span className="text-xs text-[#a1a1a1]">{project.date}</span>
+            <span className="text-xs text-[#a1a1a1]">
+              {" "}
+              {project.date}
+            </span>
           </div>
           <div className="my-auto text-center">
             <span className="text-4xl font-semibold tracking-tight text-[#ededed]/80">
@@ -62,7 +65,7 @@ export default function StickyProjectsGrid() {
 
   const col1 = [projects[0], projects[3], projects[6]].filter(Boolean);
   const col2 = [projects[1], projects[4], projects[7]].filter(Boolean);
-  const col3 = [projects[2], projects[5], projects[0]].filter(Boolean);
+  const col3 = [projects[2], projects[5]].filter(Boolean);
 
   if (prefersReducedMotion) {
     return (
