@@ -10,26 +10,47 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter((el): el is HTMLElement => el !== null);
+    let rafId: number | null = null;
 
-    if (sections.length === 0) return;
+    const updateActiveSection = () => {
+      rafId = null;
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
+      if (docHeight - scrollBottom < 80) {
+        setActiveId("contact");
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.35;
+      let current = "";
+
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = item.id;
         }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] }
-    );
+      }
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+      setActiveId(current);
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -50,6 +71,7 @@ export default function Navbar() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                onClick={() => setActiveId(item.id)}
                 className={`text-sm transition-colors ${
                   isActive
                     ? "text-[#22d3ee]"

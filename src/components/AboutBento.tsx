@@ -95,7 +95,7 @@ export default function AboutBento() {
       };
 
   return (
-    <section id="about" className="border-b border-[#262626] py-24">
+    <section id="about" className="relative z-10 border-b border-[#262626] py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-medium uppercase tracking-widest text-[#a1a1a1]">
           ABOUT
@@ -104,7 +104,7 @@ export default function AboutBento() {
           Background &amp; capabilities
         </h2>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {/* Bio Card (2 cols) */}
           <motion.div
             {...cardMotionProps}
@@ -120,43 +120,42 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Photo Card (1 col, parallax) */}
+          {/* Photo Card (1 col, parallax, full-fit with clear face) */}
           <motion.div
             ref={photoCardRef}
             {...cardMotionProps}
-            className={`${cardClass} relative min-h-[260px] overflow-hidden p-0`}
+            className={`${cardClass} relative aspect-[4/5] w-full overflow-hidden p-0 sm:aspect-auto sm:h-[260px]`}
           >
             <motion.div
               style={{ y: photoY }}
-              className="relative h-[calc(100%+40px)] w-full -top-5"
+              className="relative -top-5 h-[calc(100%+40px)] w-full"
             >
               <Image
                 src={profile.portraitPath}
                 alt="Portrait of Abdelrahman Mamdouh"
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </motion.div>
           </motion.div>
 
-          {/* Stats Card (1 col) */}
+          {/* Location Card (1 col) */}
           <motion.div
             {...cardMotionProps}
-            className={`${cardClass} flex flex-col justify-between`}
+            className={`${cardClass} flex flex-col gap-4`}
           >
-            <span className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
-              Highlights
-            </span>
-            <div className="mt-4 space-y-4">
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-2xl font-semibold text-[#ededed]">
-                    {stat.value}
-                  </p>
-                  <p className="text-sm text-[#a1a1a1]">{stat.label}</p>
-                </div>
-              ))}
+            <HiOutlineMapPin
+              className="h-5 w-5 text-[#22d3ee]"
+              aria-hidden="true"
+            />
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
+                Location
+              </p>
+              <p className="mt-1.5 text-base font-medium text-[#ededed]">
+                {profile.location}
+              </p>
             </div>
           </motion.div>
 
@@ -190,22 +189,25 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Location Card (1 col) */}
+          {/* Stats Card (2 cols, single horizontal row) */}
           <motion.div
             {...cardMotionProps}
-            className={`${cardClass} flex flex-col gap-4`}
+            className={`${cardClass} sm:col-span-2`}
           >
-            <HiOutlineMapPin
-              className="h-5 w-5 text-[#22d3ee]"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
-                Location
-              </p>
-              <p className="mt-1.5 text-base font-medium text-[#ededed]">
-                {profile.location}
-              </p>
+            <span className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
+              Highlights
+            </span>
+            <div className="mt-4 grid grid-cols-3 gap-4">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-2xl font-semibold text-[#ededed] sm:text-3xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs text-[#a1a1a1] sm:text-sm">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </motion.div>
 
@@ -231,17 +233,17 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Military Service Card (2 cols) */}
+          {/* Military Service Card (1 col) */}
           <motion.div
             {...cardMotionProps}
-            className={`${cardClass} flex flex-col gap-4 sm:col-span-2`}
+            className={`${cardClass} flex flex-col gap-4`}
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <HiOutlineShieldCheck
-                className="h-5 w-5 text-[#22d3ee]"
+                className="h-5 w-5 shrink-0 text-[#22d3ee]"
                 aria-hidden="true"
               />
-              <span className="rounded-[10px] border border-[#262626] bg-[#0a0a0a] px-2.5 py-1 text-xs text-[#a1a1a1]">
+              <span className="rounded-[10px] border border-[#262626] bg-[#0a0a0a] px-2 py-1 text-[11px] text-[#a1a1a1]">
                 {profile.militaryService.period}
               </span>
             </div>
@@ -249,11 +251,10 @@ export default function AboutBento() {
               <p className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
                 Military service
               </p>
-              <p className="mt-1.5 text-base font-medium text-[#ededed]">
+              <p className="mt-1.5 text-sm font-medium text-[#ededed]">
                 {profile.militaryService.title}
               </p>
-              <p className="mt-1 text-sm text-[#a1a1a1]">
-                Completed mandatory military service with a{" "}
+              <p className="mt-1 text-xs text-[#a1a1a1]">
                 {profile.militaryService.note}.
               </p>
             </div>

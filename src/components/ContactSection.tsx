@@ -7,7 +7,7 @@ export default function ContactSection() {
   const secondarySocials = socials.filter((s) => s.label !== "Email");
 
   return (
-    <section id="contact" className="border-b border-[#262626] py-24">
+    <section id="contact" className="relative z-10 border-b border-[#262626] py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-[#262626] bg-[#141414] p-8 sm:p-12 lg:p-16">
           <p className="text-xs font-medium uppercase tracking-widest text-[#a1a1a1]">

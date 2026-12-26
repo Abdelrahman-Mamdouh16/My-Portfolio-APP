@@ -16,7 +16,7 @@ export default function ExperienceTimeline() {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="experience" className="border-b border-[#262626] py-24">
+    <section id="experience" className="relative z-10 border-b border-[#262626] py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-medium uppercase tracking-widest text-[#a1a1a1]">
           EXPERIENCE

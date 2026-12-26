@@ -159,7 +159,7 @@ export default function ProjectsSection() {
   );
 
   return (
-    <section id="projects" className="border-b border-[#262626] py-24">
+    <section id="projects" className="relative z-10 border-b border-[#262626] py-24">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -213,6 +213,26 @@ export default function ProjectsSection() {
             ))}
           </div>
         )}
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#262626] bg-[#141414] p-6 sm:flex-row">
+          <div>
+            <p className="text-sm font-medium text-[#ededed]">
+              Want to explore more of my work?
+            </p>
+            <p className="mt-1 text-xs text-[#a1a1a1]">
+              40+ open-source repositories and client builds are available on GitHub.
+            </p>
+          </div>
+          <a
+            href="https://github.com/Abdelrahman-Mamdouh16?tab=repositories"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-[10px] border border-[#262626] bg-[#0a0a0a] px-4 py-2.5 text-xs font-medium text-[#ededed] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
+          >
+            <span>View all on GitHub</span>
+            <HiOutlineArrowTopRightOnSquare className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

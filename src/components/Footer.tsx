@@ -7,7 +7,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0a0a0a] py-8">
+    <footer className="relative z-10 bg-[#0a0a0a] py-8">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
         <p className="text-sm text-[#a1a1a1]">
           &copy; {year} {profile.name}
