@@ -7,7 +7,6 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
-  type MotionValue,
 } from "framer-motion";
 import {
   archivedProjects,
@@ -129,43 +128,6 @@ function TileContent({ tile }: { tile: GridTileData }) {
   );
 }
 
-function StickyRevealTile({
-  tile,
-  progress,
-  revealIndex,
-  initiallyVisible,
-}: {
-  tile: GridTileData;
-  progress: MotionValue<number>;
-  revealIndex: number;
-  initiallyVisible: boolean;
-}) {
-  const start = initiallyVisible ? 0.06 : 0.1 + (revealIndex - 6) * 0.05;
-  const end = Math.min(start + 0.16, 0.85);
-
-  const opacity = useTransform(
-    progress,
-    [0, start, end],
-    initiallyVisible ? [0.35, 0.35, 1] : [0, 0, 1]
-  );
-  const scale = useTransform(
-    progress,
-    [0, start, end],
-    initiallyVisible ? [1, 1, 1] : [0.92, 0.92, 1]
-  );
-  const y = useTransform(
-    progress,
-    [0, start, end],
-    initiallyVisible ? [0, 0, 0] : [20, 20, 0]
-  );
-
-  return (
-    <motion.div style={{ opacity, scale, y }}>
-      <TileContent tile={tile} />
-    </motion.div>
-  );
-}
-
 export default function StickyProjectsGrid() {
   const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -175,15 +137,16 @@ export default function StickyProjectsGrid() {
     offset: ["start start", "end end"],
   });
 
-  // Hold position briefly on entry (0 -> 0.12), then glide smoothly through 1.0
-  const col1Y = useTransform(scrollYProgress, [0, 0.12, 1], ["0%", "0%", "-22%"]);
-  const col2Y = useTransform(scrollYProgress, [0, 0.12, 1], ["-22%", "-22%", "0%"]);
-  const col3Y = useTransform(scrollYProgress, [0, 0.12, 1], ["0%", "0%", "-22%"]);
-  const gridScale = useTransform(scrollYProgress, [0, 0.12, 0.75], [1.04, 1.04, 0.88]);
+  // Hold briefly on entry (0 -> 0.12), then glide smoothly through 1.0
+  const col1Y = useTransform(scrollYProgress, [0, 0.12, 1], ["0%", "0%", "-62%"]);
+  const col2Y = useTransform(scrollYProgress, [0, 0.12, 1], ["-62%", "-62%", "0%"]);
+  const col3Y = useTransform(scrollYProgress, [0, 0.12, 1], ["0%", "0%", "-62%"]);
+  const gridOpacity = useTransform(scrollYProgress, [0, 0.12, 0.28], [0.35, 0.35, 1]);
+  const gridScale = useTransform(scrollYProgress, [0, 0.12, 0.78], [1, 1, 0.92]);
   const titleOpacity = useTransform(
     scrollYProgress,
-    [0, 0.16, 0.82, 1],
-    [0.45, 1, 1, 0]
+    [0, 0.12, 0.25, 0.82, 1],
+    [0.45, 0.45, 1, 1, 0]
   );
 
   // 18 unique tiles (8 main + 6 archived + 4 extra) = 6 per column
@@ -232,49 +195,31 @@ export default function StickyProjectsGrid() {
       className="relative z-10 hidden h-[300vh] border-b border-[#262626] bg-[#0a0a0a] md:block"
       aria-hidden="true"
     >
-      <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-screen items-start justify-center overflow-hidden pt-20">
         <motion.div
-          style={{ scale: gridScale }}
-          className="mx-auto grid w-full max-w-[1200px] grid-cols-3 gap-5 px-6"
+          style={{ scale: gridScale, opacity: gridOpacity }}
+          className="mx-auto grid w-full max-w-[1200px] origin-top grid-cols-3 gap-5 px-6"
         >
           <motion.div style={{ y: col1Y }} className="space-y-5">
-            {col1.map((tile, rowIdx) => (
-              <StickyRevealTile
-                key={tile.id}
-                tile={tile}
-                progress={scrollYProgress}
-                revealIndex={rowIdx * 3}
-                initiallyVisible={rowIdx < 2}
-              />
+            {col1.map((tile) => (
+              <TileContent key={tile.id} tile={tile} />
             ))}
           </motion.div>
           <motion.div style={{ y: col2Y }} className="space-y-5">
-            {col2.map((tile, rowIdx) => (
-              <StickyRevealTile
-                key={tile.id}
-                tile={tile}
-                progress={scrollYProgress}
-                revealIndex={rowIdx * 3 + 1}
-                initiallyVisible={rowIdx < 2}
-              />
+            {col2.map((tile) => (
+              <TileContent key={tile.id} tile={tile} />
             ))}
           </motion.div>
           <motion.div style={{ y: col3Y }} className="space-y-5">
-            {col3.map((tile, rowIdx) => (
-              <StickyRevealTile
-                key={tile.id}
-                tile={tile}
-                progress={scrollYProgress}
-                revealIndex={rowIdx * 3 + 2}
-                initiallyVisible={rowIdx < 2}
-              />
+            {col3.map((tile) => (
+              <TileContent key={tile.id} tile={tile} />
             ))}
           </motion.div>
         </motion.div>
 
         <motion.div
           style={{ opacity: titleOpacity }}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0a0a0a]/30"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0a0a0a]/25"
         >
           <p className="rounded-2xl border border-[#262626]/80 bg-[#0a0a0a]/75 px-8 py-4 text-5xl font-semibold tracking-tight text-[#ededed] backdrop-blur-sm lg:text-6xl">
             Selected work
