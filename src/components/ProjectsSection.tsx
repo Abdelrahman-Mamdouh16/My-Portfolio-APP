@@ -11,7 +11,13 @@ import {
 import { HiOutlineArrowTopRightOnSquare, HiOutlineCodeBracket } from "react-icons/hi2";
 
 type FilterTab = "All" | ProjectCategory;
-const filterTabs: FilterTab[] = ["All", "Full-Stack", "Frontend", "Mobile"];
+const filterTabs: FilterTab[] = [
+  "All",
+  "Full-Stack",
+  "Backend",
+  "Frontend",
+  "Mobile",
+];
 
 function ProjectCard({
   project,
@@ -102,7 +108,7 @@ function ProjectCard({
             ))}
           </div>
 
-          {(project.liveUrl || project.codeUrl) && (
+          {(project.liveUrl || project.githubUrl) && (
             <div className="mt-5 flex flex-wrap gap-3">
               {project.liveUrl && (
                 <a
@@ -118,9 +124,9 @@ function ProjectCard({
                   <span>Live</span>
                 </a>
               )}
-              {project.codeUrl && (
+              {project.githubUrl && (
                 <a
-                  href={project.codeUrl}
+                  href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#262626] bg-[#0a0a0a] px-3.5 py-2 text-xs font-medium text-[#ededed] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
@@ -214,7 +220,10 @@ export default function ProjectsSection() {
           </div>
         )}
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#262626] bg-[#141414] p-6 sm:flex-row">
+        <div
+          id="projects-github"
+          className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-[#262626] bg-[#141414] p-6 sm:flex-row"
+        >
           <div>
             <p className="text-sm font-medium text-[#ededed]">
               Want to explore more of my work?
