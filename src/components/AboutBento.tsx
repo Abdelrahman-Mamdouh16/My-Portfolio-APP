@@ -2,7 +2,12 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { profile, skillGroups, stats } from "@/src/data/portfolio";
 import {
   SiBootstrap,
@@ -99,31 +104,49 @@ function SkillGroupBlock({ category }: { category: string }) {
 
 export default function AboutBento() {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const photoCardRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: sectionProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 75%", "end 85%"],
+  });
+
+  const { scrollYProgress: photoProgress } = useScroll({
     target: photoCardRef,
     offset: ["start end", "end start"],
   });
 
   const photoY = useTransform(
-    scrollYProgress,
+    photoProgress,
     [0, 1],
     prefersReducedMotion ? [0, 0] : [0, 20]
   );
 
-  const cardMotionProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.15 },
-        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
-        whileHover: { y: -3 },
-      };
+  // Sequential scroll-linked reveals:
+  // 1) Overview is immediately visible
+  // 2) Photo appears
+  const photoRevealOpacity = useTransform(sectionProgress, [0.04, 0.2], [0, 1]);
+  const photoRevealY = useTransform(sectionProgress, [0.04, 0.2], [24, 0]);
+
+  // 3) Location & Currently appear
+  const sideOpacity = useTransform(sectionProgress, [0.18, 0.34], [0, 1]);
+  const sideY = useTransform(sectionProgress, [0.18, 0.34], [24, 0]);
+
+  // 4) Highlights, Education & Military appear
+  const row3Opacity = useTransform(sectionProgress, [0.34, 0.52], [0, 1]);
+  const row3Y = useTransform(sectionProgress, [0.34, 0.52], [24, 0]);
+
+  // 5) Tech Stack appears
+  const techOpacity = useTransform(sectionProgress, [0.54, 0.74], [0, 1]);
+  const techY = useTransform(sectionProgress, [0.54, 0.74], [24, 0]);
 
   return (
-    <section id="about" className="relative z-10 border-b border-[#262626] py-24">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative z-10 border-b border-[#262626] py-24"
+    >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <p className="text-xs font-medium uppercase tracking-widest text-[#a1a1a1]">
           ABOUT
@@ -133,9 +156,9 @@ export default function AboutBento() {
         </h2>
 
         <div className="mt-10 grid grid-cols-1 auto-rows-auto gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {/* Row 1-2: Overview (2 cols, 2 rows on lg; 2 cols on md) */}
+          {/* 1. Overview (immediately visible) */}
           <motion.div
-            {...cardMotionProps}
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-1 flex flex-col justify-between md:col-span-2 md:order-1 lg:col-span-2 lg:row-span-2`}
           >
             <div>
@@ -148,16 +171,18 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Row 1-2: Photo (1 col, 2 rows on md & lg; 4/5 on mobile, no padding) */}
+          {/* 2. Photo (appears on scroll) */}
           <motion.div
             ref={photoCardRef}
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: photoRevealOpacity, y: photoRevealY }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className="order-2 relative aspect-[4/5] h-full w-full overflow-hidden rounded-2xl border border-[#262626] bg-[#141414] transition-colors duration-200 hover:border-[#22d3ee] md:order-2 md:col-span-1 md:row-span-2 md:aspect-auto md:min-h-[260px]"
           >
-            <motion.div
-              style={{ y: photoY }}
-              className="relative h-full w-full"
-            >
+            <motion.div style={{ y: photoY }} className="relative h-full w-full">
               <Image
                 src={profile.portraitPath}
                 alt="Portrait of Abdelrahman Mamdouh"
@@ -168,9 +193,12 @@ export default function AboutBento() {
             </motion.div>
           </motion.div>
 
-          {/* Row 1: Location (order 4 on mobile, order 3 on md & lg) */}
+          {/* 3a. Location (appears on scroll after Photo) */}
           <motion.div
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion ? undefined : { opacity: sideOpacity, y: sideY }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-4 flex flex-col justify-between gap-4 md:order-3 md:col-span-1`}
           >
             <HiOutlineMapPin
@@ -187,9 +215,12 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Row 2: Currently (order 3 on mobile, order 4 on md & lg) */}
+          {/* 3b. Currently (appears on scroll with Location) */}
           <motion.div
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion ? undefined : { opacity: sideOpacity, y: sideY }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-3 flex flex-col justify-between gap-4 md:order-4 md:col-span-1`}
           >
             <div className="flex items-center gap-2">
@@ -209,28 +240,20 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Row 3: Highlights (2 cols on md & lg) */}
+          {/* 4a. Highlights */}
           <motion.div
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion ? undefined : { opacity: row3Opacity, y: row3Y }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-5 flex flex-col justify-between md:col-span-2 lg:col-span-2`}
           >
             <span className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
               Highlights
             </span>
             <div className="mt-4 grid grid-cols-3 gap-4">
-              {stats.map((stat) => {
-                const content = (
-                  <>
-                    <p className="text-2xl font-semibold text-[#ededed] sm:text-3xl">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1 text-xs text-[#a1a1a1] sm:text-sm">
-                      {stat.label}
-                    </p>
-                  </>
-                );
-
-                return "href" in stat && stat.href ? (
+              {stats.map((stat) =>
+                "href" in stat && stat.href ? (
                   <a
                     key={stat.label}
                     href={stat.href}
@@ -244,15 +267,25 @@ export default function AboutBento() {
                     </p>
                   </a>
                 ) : (
-                  <div key={stat.label}>{content}</div>
-                );
-              })}
+                  <div key={stat.label}>
+                    <p className="text-2xl font-semibold text-[#ededed] sm:text-3xl">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs text-[#a1a1a1] sm:text-sm">
+                      {stat.label}
+                    </p>
+                  </div>
+                )
+              )}
             </div>
           </motion.div>
 
-          {/* Row 3: Education (1 col) */}
+          {/* 4b. Education */}
           <motion.div
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion ? undefined : { opacity: row3Opacity, y: row3Y }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-6 flex flex-col justify-between gap-4 md:col-span-1`}
           >
             <HiOutlineAcademicCap
@@ -272,9 +305,12 @@ export default function AboutBento() {
             </div>
           </motion.div>
 
-          {/* Row 3: Military Service (1 col) */}
+          {/* 4c. Military Service (date removed) */}
           <motion.div
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion ? undefined : { opacity: row3Opacity, y: row3Y }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-7 flex flex-col justify-between gap-4 md:col-span-1`}
           >
             <HiOutlineShieldCheck
@@ -289,17 +325,17 @@ export default function AboutBento() {
                 {profile.militaryService.title}
               </p>
               <p className="mt-1 text-xs text-[#a1a1a1]">
-                {profile.militaryService.period}
-              </p>
-              <p className="mt-0.5 text-xs text-[#a1a1a1]">
                 {profile.militaryService.note}
               </p>
             </div>
           </motion.div>
 
-          {/* Row 4: Tech Stack (full width 4 cols on lg, 2 cols on md) */}
+          {/* 5. Tech Stack (appears last on scroll) */}
           <motion.div
-            {...cardMotionProps}
+            style={
+              prefersReducedMotion ? undefined : { opacity: techOpacity, y: techY }
+            }
+            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
             className={`${cardClass} order-8 md:col-span-2 lg:col-span-4`}
           >
             <span className="text-xs font-medium uppercase tracking-wider text-[#a1a1a1]">
